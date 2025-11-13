@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+python-multipart
+jinja2
+python-docx
+PyPDF2
+docx2txt
+openai
+aiofiles
+weasyprint

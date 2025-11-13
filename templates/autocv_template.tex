@@ -1,0 +1,48 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\titleformat{\section}{\large\bfseries}{}{0em}{}
+\begin{document}
+\begin{center}
+  {\LARGE \textbf{{{ name }}}} \\
+  \vspace{2mm}
+  {{ contact }} \\
+  \vspace{4mm}
+\end{center}
+
+\section*{Summary}
+{{ summary }}
+
+\section*{Education}
+{% for edu in education %}
+\textbf{{ edu.degree }} --- {{ edu.institution }} \\
+{{ edu.start }} -- {{ edu.end }} \\
+{% endfor %}
+
+\section*{Experience}
+{% for exp in experience %}
+\textbf{{ exp.title }} @ {{ exp.company }} --- {{ exp.start }} -- {{ exp.end }} \\
+\begin{itemize}[leftmargin=*]
+{% for b in exp.bullets %}
+  \item {{ b }}
+{% endfor %}
+\end{itemize}
+{% endfor %}
+
+\section*{Projects}
+{% for p in projects %}
+\textbf{{ p.name }} --- {{ p.description }}
+\begin{itemize}[leftmargin=*]
+{% for b in p.bullets %}
+  \item {{ b }}
+{% endfor %}
+\end{itemize}
+{% endfor %}
+
+\section*{Skills}
+{{ skills }}
+
+\end{document}
